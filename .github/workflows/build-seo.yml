@@ -1,0 +1,37 @@
+name: build-seo
+on:
+  workflow_dispatch:
+  schedule:
+    # 04:00 UTC = 06:00 Africa/Cairo
+    - cron: "0 4 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: build-seo
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate texts and SEO pages from index.html
+        run: python3 seo-build/build.py
+      - name: Remove leftover backup and duplicate files
+        run: |
+          rm -rf .github/workflows/.github mobile/mobile
+          rm -f ./*'(2)'*.html ./*'(2)'*.yml mobile/*'(2)'*.html .github/workflows/*'(2)'*.yml
+          rm -f index-v8-backup.html index-v9-backup.html index-v10-backup.html qarenly-v7.html
+          rm -f mobile/index-old.html mobile/under-10000-old.html mobile/itel-itela50-legacy.html sitemap-old.xml
+          rm -f assets/analytics-v1.js .github/workflows/build-seo-old.yml.bak
+          rm -f seo-build/gen-old.py seo-build/build-old.py seo-build/texts-old.json
+      - name: Commit and push
+        run: |
+          git config user.name "qarenly-bot"
+          git config user.email "qarenly-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "SEO: نصوص + إعادة توليد الصفحات + تنظيف"
+            git push
+          fi
