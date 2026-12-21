@@ -24,6 +24,7 @@
  "mobile/brand/samsung.html",
  "mobile/brand/xiaomi.html",
  "mobile/honor-x6c.html",
+ "mobile/honor-x7d.html",
  "mobile/index.html",
  "mobile/infinix-hot-60i.html",
  "mobile/infinix-note-50s-5g.html",
@@ -50,5 +51,6 @@
  "mobile/xiaomi-redmi-a5.html",
  "mobile/xiaomi-redmi-note-14-pro.html",
  "mobile/xiaomi-redmi-note-14.html",
- "mobile/xiaomi-redmi-note-15-pro.html"
+ "mobile/xiaomi-redmi-note-15-pro.html",
+ "mobile/xiaomi-rn15.html"
 ]
