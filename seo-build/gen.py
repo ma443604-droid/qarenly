@@ -40,9 +40,11 @@ PHONES = DATA['phones']; CARS = DATA['cars']
 STORES = sorted({o['store'] for p in PHONES for o in p['offers']})
 STORES_TXT = ' و'.join(STORES)
 for p in PHONES:
-    p['_lo'] = min(o['price'] for o in p['offers'])
-    p['_hi'] = max(o['price'] for o in p['offers'])
-    p['_cheap'] = min(p['offers'], key=lambda o: o['price'])
+    # العروض اللي عليها oos (Sold Out) مش بتدخل في نطاق السعر ولا «أرخص سعر»
+    p['_live'] = [o for o in p['offers'] if not o.get('oos')] or p['offers']
+    p['_lo'] = min(o['price'] for o in p['_live'])
+    p['_hi'] = max(o['price'] for o in p['_live'])
+    p['_cheap'] = min(p['_live'], key=lambda o: o['price'])
     p['_slug'] = SLUG.get(p['id'], f"{p['brand'].lower()}-{p['id']}")
 for c in CARS:
     c['_lo'] = min(o['price'] for o in c['offers'])
@@ -187,10 +189,13 @@ def phone_page(p):
             + f". رام {p['ram']}، تخزين {p['storage']}، بطارية {p['battery']}، شاشة {scr} بوصة"
             + (f" وتقييم {p['opinions']['rating']} من {p['opinions']['count']} مستخدم" if p.get('opinions') else "")
             + ". كل الأسعار بمصدرها وتاريخها.")
-    offers = ''.join(
-        f"<tr><td><b>{esc(o['store'])}</b></td><td><b>{ar(o['price'])}</b> ج.م</td><td class='note'>{ardate(o['date'])}</td>"
-        f"<td><a class='note' href='{esc(o['url'])}' target='_blank' rel='nofollow noopener'>المصدر ↗</a></td></tr>"
-        for o in sorted(p['offers'], key=lambda o: o['price']))
+    _orows = []
+    for o in sorted(p['offers'], key=lambda o: o['price']):
+        _badge = ' <span class="note">(غير متوفر)</span>' if o.get('oos') else ''
+        _orows.append(f"<tr><td><b>{esc(o['store'])}</b>{_badge}</td><td><b>{ar(o['price'])}</b> ج.م</td>"
+                      f"<td class='note'>{ardate(o['date'])}</td>"
+                      f"<td><a class='note' href='{esc(o['url'])}' target='_blank' rel='nofollow noopener'>المصدر ↗</a></td></tr>")
+    offers = ''.join(_orows)
     specs = [('الرام', f"{p['ram']} جيجا"), ('التخزين', f"{p['storage']} جيجا"), ('المعالج', p['chip']),
              ('الشاشة', p['screen']), ('الكاميرا', p['camera']), ('البطارية', f"{p['battery']} مللي أمبير"),
              ('الشبكة', p['network']), ('الحالة', 'جديد' if p['condition'] == 'new' else 'مستعمل')]
@@ -261,7 +266,7 @@ def phone_page(p):
           "offers": {"@type": "AggregateOffer", "priceCurrency": "EGP", "lowPrice": lo, "highPrice": hi,
                      "offerCount": len(p['offers']),
                      "offers": [{"@type": "Offer", "price": o['price'], "priceCurrency": "EGP",
-                                 "availability": "https://schema.org/InStock",
+                                 "availability": "https://schema.org/OutOfStock" if o.get("oos") else "https://schema.org/InStock",
                                  "seller": {"@type": "Organization", "name": o['store']},
                                  "url": o['url'], "priceValidUntil": o['date']} for o in p['offers']]}}
     if p.get('opinions'):
