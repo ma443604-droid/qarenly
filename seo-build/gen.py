@@ -34,7 +34,7 @@ SLUG = {'a56':'samsung-galaxy-a56-5g','a36':'samsung-galaxy-a36-5g','a26':'samsu
 'c85':'realme-c85','c75':'realme-c75','n60':'realme-note-60','reno13':'oppo-reno-13-5g',
 'reno14':'oppo-reno-14-5g','x6c':'honor-x6c','hot60i':'infinix-hot-60i','n50s':'infinix-note-50s-5g',
 'ip16':'iphone-16','ip15':'iphone-15','ip17':'iphone-17',
-'ra5':'xiaomi-redmi-a5','rn14p':'xiaomi-redmi-note-14-pro','rn15':'xiaomi-redmi-note-15-5g','x7d':'honor-x7d','a16':'samsung-galaxy-a16'}
+'ra5':'xiaomi-redmi-a5','rn14p':'xiaomi-redmi-note-14-pro','rn15':'xiaomi-redmi-note-15-5g','x7d':'honor-x7d','a16':'samsung-galaxy-a16','a17g':'samsung-galaxy-a17-4g'}
 
 PHONES = DATA['phones']; CARS = DATA['cars']
 STORES = sorted({o['store'] for p in PHONES for o in p['offers']})
