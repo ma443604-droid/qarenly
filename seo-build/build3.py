@@ -170,7 +170,9 @@ def write_home_links():
              f"<div><h3 {h}>الموبايلات</h3><a {a} href='{BASE}/mobile/'>كل الموبايلات ({len(PHONES)} موبايل)</a>{mob}</div>"
              f"<div><h3 {h}>مقارنات</h3>{cmps}</div>"
              f"<div><h3 {h}>عربيات</h3><a {a} href='{BASE}/cars/'>كل العربيات ({len(CARS)} موديل)</a>{cars}</div>"
-             f"</div></footer><!--SEO-LINKS-END-->")
+             f"</div>"
+             f"<div style='max-width:880px;margin:16px auto 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.7;color:#cfd8e3'>الإفصاح: الموقع بيستخدم لينكات عمولة (Affiliate) — لو اشتريت من لينك على الموقع، ممكن نكسب عمولة من المتجر من غير أي زيادة في السعر اللي بتدفعه.</div>"
+             f"</footer><!--SEO-LINKS-END-->")
     if '<!--SEO-LINKS-START-->' in s and '<!--SEO-LINKS-END-->' in s:
         i = s.index('<!--SEO-LINKS-START-->'); j = s.index('<!--SEO-LINKS-END-->') + len('<!--SEO-LINKS-END-->')
         s = s[:i] + block + s[j:]
