@@ -170,6 +170,7 @@ def page(path, title, desc, canonical, og_img, body, extra_head='', ld=''):
 {body}
 <footer><div class="wrap">
 <b style="color:#fff">قارِنلي</b> — أسعار الموبايلات من {STORES_TXT}، وأسعار العربيات من سعر الوكيل ومتوسط السوق (ContactCars). الأسعار بتتغير؛ السعر النهائي والضمان على صفحة المتجر. آخر تحديث: {ardate(UPD)}.<br>
+<span style="display:block;margin-top:8px;color:#cfd8e3">الإفصاح: الموقع بيستخدم لينكات عمولة (Affiliate) — لو اشتريت من لينك على الموقع، ممكن نكسب عمولة من المتجر من غير أي زيادة في السعر اللي بتدفعه.</span>
 <a href="{BASE}/">الموقع</a> · <a href="{BASE}/mobile/">كل الموبايلات</a> · <a href="{BASE}/cars/">كل العربيات</a>
 </div></footer>
 </body></html>"""
@@ -290,4 +291,3 @@ def phone_page(p):
 urls = []
 for p in PHONES:
     urls.append(phone_page(p))
-
