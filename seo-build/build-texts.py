@@ -45,7 +45,10 @@ def main():
         p['_lo'] = min(o['price'] for o in live)
     out = {}
     for p in phones:
-        live = [o for o in p['offers'] if not o.get('oos')] or p['offers']
+        live = [o for o in p['offers'] if not o.get('oos')]
+        has_live = bool(live)
+        if not has_live:
+            live = p['offers']
         lo_o = min(live, key=lambda o: o['price'])
         hi_o = max(p['offers'], key=lambda o: o['price'])
         lo, hi = lo_o['price'], hi_o['price']
@@ -63,7 +66,10 @@ def main():
         parts = []
         h = int(hashlib.md5(p['id'].encode()).hexdigest(), 16)
         variant = h % 2
-        if len(live) > 1 and hi > lo:
+        if not has_live:
+            # مفيش عرض متاح: منقولش "متاح من" ولا "أرخص سعر" — بنقول آخر سعر معروف + إنه مش متوفر
+            parts.append(f"آخر سعر معروف لـ{name} هو {ar(lo)} ج.م عند {lo_o['store']}، بتاريخ {dtxt}، والمنتج مش متوفر حاليًا في المتاجر اللي بنتابعها.")
+        elif len(live) > 1 and hi > lo:
             if variant == 0:
                 parts.append(f"أرخص سعر لـ{name} دلوقتي {ar(lo)} ج.م عند {lo_o['store']}، بتاريخ {dtxt}.")
             else:
@@ -72,9 +78,10 @@ def main():
         else:
             parts.append(f"{name} متاح من {ar(lo)} ج.م عند {lo_o['store']}، والسعر ده بتاريخ {dtxt}.")
             parts.append("سعر واحد متاح دلوقتي؛ لو ظهر عند متجر تاني هنحدّث الصفحة.")
-        oos = [o['store'] for o in p['offers'] if o.get('oos')]
-        if oos:
-            parts.append(f"و{('، '.join(oos))} مش متوفر حاليًا.")
+        if has_live:
+            oos = [o['store'] for o in p['offers'] if o.get('oos') and o['store'] != lo_o['store']]
+            if oos:
+                parts.append(f"و{('، '.join(oos))} مش متوفر حاليًا.")
         spec_bits = [f"رام {ar(p['ram'])} جيجا", f"تخزين {ar(p['storage'])} جيجا", f"شاشة {_d(p['screen'])}"]
         if p.get('camera'):
             cam = re.sub(r'[^0-9.]', '', str(p['camera']).split()[0]) or ''
